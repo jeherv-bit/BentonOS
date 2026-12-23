@@ -19,6 +19,9 @@ mov si, message_frenchie
 call print_string
 mov si, message_senator
 call print_string
+mov si, message_command_line
+call print_string
+call keyboard_input
 cli
 
 hang:
@@ -38,9 +41,16 @@ print_string:
 print_done:
 	ret
 
+keyboard_input:
+	mov ah, 0x00
+	int 0x16
+	mov ah, 0x0E
+	mov bx, 0x0007
+	int 0x10
+	jmp keyboard_input
 
 message_boot:
-	db 'BentonOS v0.0.3', 13,10,0
+	db 'BentonOS v0.0.4', 13,10,0
 
 message_senator: 
 	db 'The Senator is online',13,10,0
@@ -51,6 +61,8 @@ message_albus:
 message_frenchie:
 	db 'Frenchie is online',13,10,0
 
+message_command_line:
+	db 'BentonOS>',0
 
 times 510 - ($ - $$) db 0
 dw 0xAA55
