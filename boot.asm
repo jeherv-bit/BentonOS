@@ -44,13 +44,25 @@ print_done:
 keyboard_input:
 	mov ah, 0x00
 	int 0x16
+	cmp al, 0x0D
+	je new_line
 	mov ah, 0x0E
 	mov bx, 0x0007
 	int 0x10
 	jmp keyboard_input
 
+new_line:
+	mov si, message_newline
+	call print_string
+	mov si, message_command_line
+	call print_string
+	jmp keyboard_input
+
+message_newline:
+	db 13,10,0
+
 message_boot:
-	db 'BentonOS v0.0.4', 13,10,0
+	db 'BentonOS v0.0.5', 13,10,0
 
 message_senator: 
 	db 'The Senator is online',13,10,0
