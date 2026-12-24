@@ -21,7 +21,8 @@ mov si, message_senator
 call print_string
 mov si, message_command_line
 call print_string
-call keyboard_input
+mov di, input_buffer
+jmp keyboard_input
 cli
 
 hang:
@@ -46,23 +47,34 @@ keyboard_input:
 	int 0x16
 	cmp al, 0x0D
 	je new_line
+	cmp di, input_buffer + 31
+	jae keyboard_input
+
+	mov [di], al
+	inc di
 	mov ah, 0x0E
 	mov bx, 0x0007
 	int 0x10
 	jmp keyboard_input
 
 new_line:
+	mov byte [di], 0
+	mov si, message_newline
+	call print_string
+	mov si, input_buffer
+	call print_string
 	mov si, message_newline
 	call print_string
 	mov si, message_command_line
 	call print_string
+	mov di, input_buffer
 	jmp keyboard_input
 
 message_newline:
 	db 13,10,0
 
 message_boot:
-	db 'BentonOS v0.0.5', 13,10,0
+	db 'BentonOS v0.0.6', 13,10,0
 
 message_senator: 
 	db 'The Senator is online',13,10,0
@@ -75,6 +87,9 @@ message_frenchie:
 
 message_command_line:
 	db 'BentonOS>',0
+
+input_buffer:
+	times 32 db 0
 
 times 510 - ($ - $$) db 0
 dw 0xAA55
