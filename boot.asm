@@ -42,6 +42,18 @@ print_string:
 print_done:
 	ret
 
+compare_strings:
+	lodsb
+	cmp al, [di]
+	jne compare_done
+	test al,al
+	jz compare_done
+	inc di
+	jmp compare_strings
+
+compare_done:
+	ret
+
 keyboard_input:
 	mov ah, 0x00
 	int 0x16
@@ -61,8 +73,7 @@ new_line:
 	mov byte [di], 0
 	mov si, message_newline
 	call print_string
-	mov si, input_buffer
-	call print_string
+	call execute_command
 	mov si, message_newline
 	call print_string
 	mov si, message_command_line
@@ -70,11 +81,27 @@ new_line:
 	mov di, input_buffer
 	jmp keyboard_input
 
+execute_command:
+	mov si, input_buffer
+	mov di, command_help
+	call compare_strings
+	je execute_help
+
+	mov si, message_unknown
+	call print_string
+	ret
+
+execute_help:
+	mov si, message_help
+	call print_string
+	ret
+
+
 message_newline:
 	db 13,10,0
 
 message_boot:
-	db 'BentonOS v0.0.6', 13,10,0
+	db 'BentonOS v0.0.7', 13,10,0
 
 message_senator: 
 	db 'The Senator is online',13,10,0
@@ -87,6 +114,15 @@ message_frenchie:
 
 message_command_line:
 	db 'BentonOS>',0
+
+command_help:
+	db 'help', 0
+
+message_help:
+	db 'Available commands: help', 0
+
+message_unknown:
+	db 'Unknown command', 0
 
 input_buffer:
 	times 32 db 0
