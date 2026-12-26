@@ -86,6 +86,10 @@ execute_command:
 	mov di, command_help
 	call compare_strings
 	je execute_help
+	mov si, input_buffer
+	mov di, command_version
+	call compare_strings
+	je execute_version
 
 	mov si, message_unknown
 	call print_string
@@ -96,12 +100,17 @@ execute_help:
 	call print_string
 	ret
 
+execute_version:
+	mov si, message_version
+	call print_string
+	ret
+
 
 message_newline:
 	db 13,10,0
 
 message_boot:
-	db 'BentonOS v0.0.7', 13,10,0
+	db 'BentonOS v0.0.8', 13,10,0
 
 message_senator: 
 	db 'The Senator is online',13,10,0
@@ -118,8 +127,14 @@ message_command_line:
 command_help:
 	db 'help', 0
 
+command_version:
+	db 'version', 0
+
 message_help:
-	db 'Available commands: help', 0
+	db 'Available commands: help, version', 0
+
+message_version:
+	db 'v0.0.8', 0
 
 message_unknown:
 	db 'Unknown command', 0
