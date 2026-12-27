@@ -86,6 +86,7 @@ execute_command:
 	mov di, command_help
 	call compare_strings
 	je execute_help
+
 	mov si, input_buffer
 	mov di, command_version
 	call compare_strings
