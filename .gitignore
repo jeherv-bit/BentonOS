@@ -1,0 +1,8 @@
+# Generated binaries
+*.bin
+
+# Assembly listing files
+*.lst
+
+# macOS system files
+.DS_Store
