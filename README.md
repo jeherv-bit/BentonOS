@@ -90,3 +90,8 @@ operating system, but to understand how one works.
 - Frenchie — Chief Disruption Officer
 
 The Senator is online.
+
+## License
+
+BentonOS is licensed under the MIT License.
+See [LICENSE](LICENSE) for details.
