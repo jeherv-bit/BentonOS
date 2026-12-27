@@ -1,5 +1,4 @@
 # BentonOS
-# BentonOS
 
 A hobby x86 operating system built from scratch, named after
 Benton, an Australian Cattle Dog affectionately known as
