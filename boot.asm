@@ -57,8 +57,13 @@ compare_done:
 keyboard_input:
 	mov ah, 0x00
 	int 0x16
+
 	cmp al, 0x0D
 	je new_line
+
+	cmp al, 0x08
+	je handle_backspace
+
 	cmp di, input_buffer + 31
 	jae keyboard_input
 
@@ -68,6 +73,26 @@ keyboard_input:
 	mov bx, 0x0007
 	int 0x10
 	jmp keyboard_input
+
+handle_backspace:
+    cmp di, input_buffer
+    je keyboard_input
+
+    dec di
+    mov byte [di], 0
+
+    mov ah, 0x0E
+    mov al, 0x08
+    mov bx, 0x0007
+    int 0x10
+
+    mov al, 0x20
+    int 0x10
+
+    mov al, 0x08
+    int 0x10
+
+    jmp keyboard_input
 
 new_line:
 	mov byte [di], 0
@@ -111,7 +136,7 @@ message_newline:
 	db 13,10,0
 
 message_boot:
-	db 'BentonOS v0.0.8', 13,10,0
+	db 'BentonOS v0.0.9', 13,10,0
 
 message_senator: 
 	db 'The Senator is online',13,10,0
@@ -135,7 +160,7 @@ message_help:
 	db 'Available commands: help, version', 0
 
 message_version:
-	db 'v0.0.8', 0
+	db 'v0.0.9', 0
 
 message_unknown:
 	db 'Unknown command', 0
