@@ -16,7 +16,7 @@ memory management, hardware interfaces, and kernel development.
 AI serves as a tutor and technical reference throughout the
 project, while I write, assemble, test, and debug the code.
 
-## Current Version: v0.0.8
+## Current Version: v0.0.9
 
 BentonOS currently runs as a 512-byte, 16-bit x86 BIOS
 bootloader written in NASM assembly.
@@ -64,7 +64,7 @@ qemu-system-i386 -drive format=raw,file=boot.bin
 - [x] Text output
 - [x] Keyboard input
 - [x] Basic command interpretation
-- [ ] Keyboard editing and backspace handling
+- [X] Keyboard editing and backspace handling
 - [ ] Disk sector access
 - [ ] Second-stage bootloader
 - [ ] Protected mode
