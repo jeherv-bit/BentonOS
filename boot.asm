@@ -4,8 +4,10 @@ org 0x7C00
 cli
 xor ax, ax
 mov ds, ax
+mov es, ax
 mov ss, ax
 mov sp, 0x7C00
+mov [boot_drive], DL
 sti
 
 cld
@@ -18,6 +20,9 @@ call print_string
 mov si, message_frenchie
 call print_string
 mov si, message_senator
+call print_string
+call read_sector
+mov si, 0x8000
 call print_string
 mov si, message_command_line
 call print_string
@@ -131,12 +136,29 @@ execute_version:
 	call print_string
 	ret
 
+read_sector:
+	mov AH, 0x02
+	mov AL, 1
+	mov DH, 0
+	mov CH, 0
+	mov CL, 2
+	mov DL, [boot_drive]
+	mov BX, 0x8000
+	int 0x13
+	jc disk_error
+	ret
+
+disk_error:
+	mov si, message_diskerror
+	call print_string
+	jmp hang
+
 
 message_newline:
 	db 13,10,0
 
 message_boot:
-	db 'BentonOS v0.0.9', 13,10,0
+	db 'BentonOS v0.0.10', 13,10,0
 
 message_senator: 
 	db 'The Senator is online',13,10,0
@@ -160,13 +182,19 @@ message_help:
 	db 'Available commands: help, version', 0
 
 message_version:
-	db 'v0.0.9', 0
+	db 'v0.0.10', 0
 
 message_unknown:
 	db 'Unknown command', 0
 
+message_diskerror:
+	db "Disk read failed", 0
+
 input_buffer:
 	times 32 db 0
+
+boot_drive:
+	db 0
 
 times 510 - ($ - $$) db 0
 dw 0xAA55

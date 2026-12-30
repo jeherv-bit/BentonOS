@@ -16,10 +16,10 @@ memory management, hardware interfaces, and kernel development.
 AI serves as a tutor and technical reference throughout the
 project, while I write, assemble, test, and debug the code.
 
-## Current Version: v0.0.9
+## Current Version: v0.0.10
 
 BentonOS currently runs as a 512-byte, 16-bit x86 BIOS
-bootloader written in NASM assembly.
+bootloader written in NASM assembly with a separate disk sector
 
 Implemented features:
 
@@ -30,24 +30,28 @@ Implemented features:
 - Interactive command prompt
 - Command dispatcher
 - `help` and `version` commands
+- BIOS disk reading
+- Disk error handling
+- Loading data into RAM
 
 ## Building and Running
 
 Requirements:
-
 - NASM
 - QEMU
 
-Assemble:
+Assemble and build disk image:
 
 ```bash
 nasm -f bin boot.asm -o boot.bin
+nasm -f bin sector2.asm -o sector2.bin
+cat boot.bin sector2.bin > bentonos.img
 ```
 
 Run:
 
 ```bash
-qemu-system-i386 -drive format=raw,file=boot.bin
+qemu-system-i386 -drive format=raw,file=bentonos.img
 ```
 
 ## Development Environment
@@ -65,7 +69,7 @@ qemu-system-i386 -drive format=raw,file=boot.bin
 - [x] Keyboard input
 - [x] Basic command interpretation
 - [X] Keyboard editing and backspace handling
-- [ ] Disk sector access
+- [X] Disk sector access
 - [ ] Second-stage bootloader
 - [ ] Protected mode
 - [ ] C-based kernel

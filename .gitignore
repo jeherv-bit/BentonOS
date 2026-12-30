@@ -6,3 +6,6 @@
 
 # macOS system files
 .DS_Store
+
+#Generated disk images
+*.img
